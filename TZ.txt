@@ -1,0 +1,110 @@
+Loyiha nomi: Onlayn savdo platformasi ma’lumotlar bazasi
+
+Maqsad: Onlayn mahsulot sotish, xarid qilish, to‘lov va yetkazib berish jarayonlarini avtomatlashtirish uchun ma’lumotlar bazasini yaratish.
+
+*1. Umumiy tavsif*
+
+Ushbu ma’lumotlar bazasi **Admin**, **Client (xaridor)**, **Saller (sotuvchi)**, mahsulotlar, buyurtmalar, to‘lovlar va yetkazib berish bo‘yicha barcha ma’lumotlarni saqlashga mo‘ljallangan.
+
+Tizim foydalanuvchilar o‘rtasida ushbu jarayonlarni qo‘llab-quvvatlaydi:
+
+- Admin tomonidan foydalanuvchilar va mahsulotlarni boshqarish.
+- Sotuvchi tomonidan mahsulot joylashtirish.
+- Xaridor tomonidan mahsulot xarid qilish.
+- To‘lov va yetkazib berish jarayonlarini qayd etish.
+
+*2. Ma’lumotlar bazasi tuzilmasi*
+
+Ma’lumotlar bazasida quyidagi jadvallar mavjud:
+
+1. **Admin**
+
+- id — unikal identifikator.
+- username — foydalanuvchi nomi.
+- hashed_password — parol (hashlangan).
+- is_active — faollik holati.
+- role — tizimdagi roli (enum).
+- device — foydalanayotgan qurilma haqida ma’lumot.
+
+2.**Client**
+
+- id — unikal identifikator.
+- full_name — to‘liq ism.
+- phone_number — telefon raqami.
+- hashed_password — parol (hashlangan).
+- email — elektron pochta.
+- is_active — faollik holati.
+- role — tizimdagi roli (enum).
+- device — foydalanayotgan qurilma.
+
+3.**Saller**
+
+- id — unikal identifikator.
+- full_name — to‘liq ism.
+- phone_number — telefon raqami.
+- hashed_password — parol (hashlangan).
+- email — elektron pochta.
+- is_active — faollik holati.
+- role — tizimdagi roli (enum).
+- device — foydalanayotgan qurilma.
+
+4.**Category**
+
+- id — unikal identifikator.
+- name — kategoriya nomi.
+- image — kategoriya rasmi.
+
+5.**Product**
+
+- id — unikal identifikator.
+- name — mahsulot nomi.
+- price — narx.
+- quantity — mavjud miqdor.
+- category_id — kategoriyaga bog‘lanish.
+- client_id — mahsulot egasi (sotuvchi yoki mijoz).
+- images — mahsulot rasmlari.
+
+6.**Order**
+
+- id — unikal identifikator.
+- product_id — mahsulot ID.
+- quantity — buyurtma miqdori.
+- client_id — buyurtmani bergan mijoz.
+- total_price — umumiy narx.
+
+7.Payment
+
+- id — unikal identifikator.
+- order_id — buyurtma ID.
+- status — to‘lov holati (enum).
+
+8.Deliver
+
+- id — unikal identifikator.
+- order_id — buyurtma ID.
+- address — yetkazib berish manzili.
+
+9.Wallet_copy
+
+- id — unikal identifikator.
+- card_number — karta raqami.
+- cash — balans.
+- client_id — mijozga tegishli bo‘lsa ID.
+- saller_id — sotuvchiga tegishli bo‘lsa ID.
+
+*3.Funksional talablar*
+
+- **Admin:**
+    - Foydalanuvchilarni qo‘shish/o‘chirish/faollashtirish.
+    - Kategoriyalarni boshqarish.
+- **Client:**
+    - Ro‘yxatdan o‘tish va tizimga kirish.
+    - Mahsulotlarni ko‘rish va xarid qilish.
+    - To‘lov qilish.
+- **Saller:**
+    - Mahsulot qo‘shish/o‘chirish.
+    - Narx va miqdorni yangilash.
+- **Tizim:**
+    - Buyurtmalarni ro‘yxatdan o‘tkazish.
+    - To‘lov holatini kuzatish.
+    - Yetkazib berish manzilini saqlash.
